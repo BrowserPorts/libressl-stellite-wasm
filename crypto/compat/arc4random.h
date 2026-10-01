@@ -3,7 +3,10 @@
 
 #include <sys/param.h>
 
-#if defined(_AIX)
+#if defined(__EMSCRIPTEN__)
+#include "arc4random_emscripten.h"
+
+#elif defined(_AIX)
 #include "arc4random_aix.h"
 
 #elif defined(__FreeBSD__)
